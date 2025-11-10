@@ -1,0 +1,138 @@
+/* General settings and CSS reset */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    height: 900px;
+    /* رنگ پس‌زمینه کلی از لاگین: #f7fce7 */
+    background-color: #f7fce7; 
+    direction: ltr; 
+}
+
+/* --- Style for the main form container (form-container) --- */
+.form-container {
+    /* رنگ پس‌زمینه کانتینر از لاگین: #8cc665 */
+    background-color: #8cc665; 
+    
+    /* ابعاد کوچک‌تر و فشرده‌تر */
+    width: 350px; 
+    height: 650px;
+    padding: 25px 35px; 
+    padding-top: 80px; /* برای حفظ جای آیکون */
+    
+    border-radius: 20px; 
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); 
+    text-align: center;
+    position: relative; 
+}
+
+/* --- Header Icon Container --- */
+.icon-header {
+    position: absolute;
+    top: -40px; 
+    left: 50%;
+    transform: translateX(-50%); 
+    /* این کانتینر فقط برای نگهداری تصویر است */
+    width: 80px; 
+    height: 80px;
+}
+
+/* --- Image Styling (با گرادینت دور قاب) --- */
+.icon-header img {
+    /* ابعاد و شکل دایره‌ای */
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    
+    /* گرادینت دور قاب (شبیه به لاگین) */
+    border: 5px solid transparent; 
+    background-image: linear-gradient(45deg, #00e0ff, #2040ff); 
+    background-origin: border-box; 
+    background-clip: content-box, border-box; 
+    
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+
+/* --- Label Styles (فواصل فشرده شده) --- */
+label {
+    display: block;
+    text-align: left; 
+    margin-bottom: 5px; 
+    margin-top: 10px; 
+    color: #333;
+    font-weight: bold;
+    font-size: 14px; 
+}
+
+/* --- Input Field Styles --- */
+input[type="text"], 
+input[type="password"], 
+input[type="tel"], 
+input[type="email"] {
+    width: 100%;
+    padding: 12px 15px; 
+    /* این مقدار را کم می‌کنیم تا با error-text همپوشانی نکند */
+    margin-bottom: 0; 
+    
+    border: none;
+    border-radius: 50px; 
+    box-sizing: border-box;
+    outline: none;
+    font-size: 16px;
+    background-color: #f7fbe6; 
+}
+
+/* --- Register Button Style --- */
+button {
+    /* ابعاد کوچک‌تر و رنگ لاگین */
+    width: 120px; 
+    padding: 10px 15px;
+    background-color: #38761d; 
+    color: white;
+    
+    margin-top: 20px; 
+    margin-bottom: 10px; /* برای فاصله از پایین فرم */
+    border: none;
+    border-radius: 50px; 
+    cursor: pointer;
+    font-size: 16px; 
+    font-weight:lighter;
+    display: inline-block; 
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #2e5e18;
+}
+
+/* --- Error Text Styling (مهم برای رفع مشکل فضا) --- */
+.error-text {
+    color: #ff3333;
+    font-size: 0.85em;
+    /* این فاصله را تنظیم می‌کنیم تا هر Error Text فضای کمی بگیرد */
+    margin-top: 2px;
+    margin-bottom: 15px; /* فاصله بین Error و Label بعدی */
+    min-height: 1.2em; /* فضای ثابت برای جلوگیری از پرش فرم هنگام نمایش ارور */
+    text-align: left;
+}
+
+/* Invalid Input Style */
+.input-error {
+    border: 2px solid #ff3333 !important;
+}
+input::placeholder {
+    color: #a0a0a0;
+    opacity: 1; /* Ensure placeholder is visible */
+}
+
+.error-text {
+    color: green; /* تمام نوتیف‌ها سبز */
+    font-size: 0.9em;
+    margin: 3px 0 0 0;
+}

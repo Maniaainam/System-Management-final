@@ -1,0 +1,123 @@
+/* General settings and CSS reset */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f7fce7; /* Light cream-green background color similar to the image */
+    direction: ltr; /* Set direction to LTR for English */
+}
+
+/* Style for the main form container */
+.login-container {
+    background-color: #8cc665; /* Main green color of the box */
+    padding: 40px 50px;
+    padding-top: 80px; /* Increased top padding to account for image overlap */
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    width: 350px;
+    text-align: center;
+    position: relative; /* Mandatory for positioning the absolute image */
+}
+
+/* --- NEW IMAGE STYLES --- */
+/* Style for the user image */
+.login-container img {
+    position: absolute;
+    top: -40px; /* Moves the image 40px above the top edge */
+    left: 50%;
+    transform: translateX(-50%); /* Centers the image */
+    
+    /* Dimensions and shape */
+    width: 80px;
+    height: 80px;
+    border-radius: 50%; /* Makes it perfectly circular */
+    object-fit: cover; /* Ensures the image fills the circle */
+    
+    /* The circular border/gradient effect */
+    border: 5px solid transparent; /* Essential for the gradient border trick */
+    background-image: linear-gradient(45deg, #00e0ff, #2040ff); /* The gradient colors */
+    background-origin: border-box; /* Apply gradient to the border box */
+    background-clip: content-box, border-box; /* Clip background from content box */
+    
+    /* Additional shadow/visuals */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+/* --- END NEW IMAGE STYLES --- */
+
+
+/* Style for input labels */
+label {
+    display: block;
+    text-align: left; /* Aligned to the left for LTR */
+    margin-bottom: 8px;
+    margin-top: 15px;
+    color: #333;
+    font-weight: bold;
+}
+
+/* Style for input fields */
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    border: none;
+    border-radius: 50px; /* Rounded corners */
+    box-sizing: border-box;
+    outline: none;
+    font-size: 16px;
+    background-color: #f7fbe6;
+}
+
+/* Placeholder text style (optional, but good practice) */
+input::placeholder {
+    color: #a0a0a0;
+    opacity: 1; /* Ensure placeholder is visible */
+}
+
+/* Style for the Login button */
+.login-button {
+    width: 150px;
+    background-color: #38761d; /* Dark green button color */
+    color: white;
+    padding: 12px 20px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: lighter;
+    transition: background-color 0.3s;
+}
+
+.login-button:hover {
+    background-color: #2e5e18; /* Darker on hover */
+}
+
+/* Style for forgot password and register links */
+.links a {
+    color: #38761d; /* Dark green */
+    text-decoration: none;
+    margin: 0 10px;
+    font-size: 14px;
+    display: block; /* Each link on a new line */
+    margin-top: 10px;
+    transition: color 0.3s;
+}
+
+.links a:hover {
+    color: #1e3c0f;
+    text-decoration: underline;
+}
+
+/* Separate links for better image simulation */
+.forgot-password {
+    margin-top: 20px !important;
+}
+.register-link {
+    font-weight: bold;
+}

@@ -1,0 +1,86 @@
+/* Variables */
+:root {
+  --sidebar-bg: #a8d5a4;   /* سبز ملایم */
+  --page-bg: #f6f1d8;      /* کرم روشن */
+  --dark-green: #175d2e;
+  --medium-green: #66bb77;
+  --light-green: #bff3c3;
+  --text-dark: #222;
+  --border-radius-big: 18px;
+}
+
+/* Body */
+body {
+  background-color: var(--page-bg);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text-dark);
+}
+
+/* Ticket Card Wrapper */
+.ticket-card-wrapper {
+  background-color: #fff;
+  border-radius: var(--border-radius-big);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.ticket-card-wrapper:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+}
+
+/* Ticket Header Image */
+.ticket-header {
+  width: 100%;
+  height: 180px;
+  overflow: hidden;
+}
+
+.ticket-banner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Ticket Body */
+.ticket-body {
+  padding: 20px;
+}
+
+.ticket-title {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: var(--dark-green);
+  margin-bottom: 10px;
+}
+
+.ticket-details p {
+  margin: 4px 0;
+  font-size: 0.95rem;
+}
+
+.email-detail {
+  font-style: italic;
+  color: var(--medium-green);
+}
+
+/* Edit Button */
+.btn-dark-green {
+  background-color: var(--dark-green);
+  color: #fff;
+  border-radius: 10px;
+  transition: background-color 0.3s;
+}
+
+.btn-dark-green:hover {
+  background-color: var(--medium-green);
+  color: #fff;
+}
+
+/* Responsive adjustments */
+@media (max-width: 767px) {
+  .ticket-card-wrapper {
+    margin-bottom: 20px;
+  }
+}

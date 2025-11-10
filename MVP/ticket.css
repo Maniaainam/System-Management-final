@@ -1,0 +1,87 @@
+/* متغیرهای رنگی */
+:root {
+    --green-bg: #A3D9A5; /* رنگ سبز بدنه کارت */
+    --text-color: #212529; /* رنگ متن */
+}
+
+/* -------------------- کانتینر اصلی کارت -------------------- */
+.ticket-card-wrapper {
+    width: 380px; /* عرض ثابت کارت */
+    background-color: var(--green-bg);
+    border-radius: 20px; /* گوشه‌های گرد */
+    overflow: hidden; /* ضروری برای محتوای داخل */
+    position: relative; /* برای تنظیم موقعیت داخلی عناصر */
+}
+
+/* -------------------- بخش بنر (تصویر بالایی) -------------------- */
+.ticket-header {
+    width: 100%;
+    /* ارتفاعی که بنر اشغال می‌کند (تنظیم بر اساس تصویر بنر شما) */
+    height: 180px; 
+    position: absolute; 
+    top: 0;
+    left: 0;
+    z-index: 2; /* مطمئن شدن از اینکه بنر روی بدنه قرار گیرد */
+    
+    /* تنظیم برای پوشاندن لبه‌های بالایی کادر */
+    border-top-left-radius: 20px; 
+    border-top-right-radius: 20px;
+}
+
+.ticket-banner-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* مطمئن شدن از پوشش دادن کل ناحیه */
+    display: block;
+    /* اعمال گوشه‌های گرد به تصویر */
+    border-top-left-radius: 20px; 
+    border-top-right-radius: 20px;
+}
+
+
+/* -------------------- بخش بدنه (QR و متن) -------------------- */
+.ticket-body {
+    position: relative;
+    z-index: 1; /* زیر بنر قرار می‌گیرد */
+    color: var(--text-color);
+    padding-top: 150px !important; /* فضای بالا برای جای دادن بنر */
+}
+
+.qr-code-area {
+    width: 70%; /* عرض کد QR */
+    max-width: 200px;
+    margin-left: auto;
+    margin-right: auto;
+    /* می‌توانید اگر کد QR گوشه‌های گرد دارد، اینجا اعمال کنید */
+}
+
+.qr-code-img {
+    border-radius: 5px;
+    width: 170px;
+    height: 170px;
+}
+
+.ticket-title {
+    font-size: 1.5rem;
+    margin-bottom: 2rem !important;
+}
+
+.ticket-details p {
+    font-size: 1.1rem;
+    font-weight: bold;
+    line-height: 1.5;
+}
+
+.email-detail {
+    font-size: 1rem;
+    font-weight: normal;
+    /* فاصله بیشتر از پایین کادر (مشابه تصویر) */
+    margin-bottom: 30px !important; 
+}
+
+/* -------------------- ریسپانسیو بودن (اختیاری) -------------------- */
+@media (max-width: 450px) {
+    .ticket-card-wrapper {
+        width: 90%;
+    }
+}

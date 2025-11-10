@@ -1,0 +1,465 @@
+
+
+
+:root {
+  --sidebar-bg: #a8d5a4;   /* سبز ملایم */
+  --page-bg: #f6f1d8;      /* کرم روشن */
+  --dark-green: #175d2e;
+  --medium-green: #66bb77;
+  --light-green: #bff3c3;
+  --text-dark: #222;
+  --border-radius-big: 18px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inria Sans", sans-serif;
+}
+
+body {
+  background-color: var(--page-bg);
+  color: var(--text-dark);
+  overflow-x: hidden;
+}
+
+.dashboard-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ---------------- Sidebar ---------------- */
+.sidebar {
+  width: 260px;
+  background-color: var(--sidebar-bg);
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 0 var(--border-radius-big) var(--border-radius-big) 0;
+  color: #085a0e;
+  transition: all 0.4s ease;
+}
+
+.profile-section {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.profile-icon {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  margin: 0 auto 15px;
+  overflow: hidden;
+  background-color: transparent;
+}
+
+.profile-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-section h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+/* --- Sidebar Navigation --- */
+.sidebar-nav ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.sidebar-nav li {
+  margin: 12px 0;
+}
+
+.sidebar-nav a {
+  text-decoration: none;
+  color: #0a0a0a;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.sidebar-nav a:hover {
+  color: var(--dark-green);
+  background: rgba(255, 255, 255, 0.7);
+  transform: translateX(5px);
+  font-weight: 600;
+}
+
+.sidebar-nav a i {
+  margin-right: 8px;
+  color: var(--dark-green);
+}
+
+/* --- Logout --- */
+.logout-section {
+  margin-top: auto;
+  padding-top: 15px;
+}
+
+.logout-section a {
+  text-decoration: none;
+  color: #000;
+  display: flex;
+  align-items: center;
+  font-size: 0.9rem;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.logout-section a:hover {
+  color: var(--dark-green);
+  background: rgba(255, 255, 255, 0.7);
+  transform: translateX(5px);
+}
+
+.logout-section a i {
+  margin-right: 6px;
+  color: var(--dark-green);
+}
+
+/* ---------------- Main ---------------- */
+.main-content {
+  flex: 1;
+  padding: 30px;
+}
+
+.main-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+/* ---------------- Info Cards ---------------- */
+.info-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card {
+  border-radius: var(--border-radius-big);
+  padding: 25px;
+  min-height: 120px;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  transition: all 0.3s ease;
+}
+
+.card-title {
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+  letter-spacing: 0.5px;
+}
+
+.card-value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-top: auto;
+}
+
+.dark-green { background-color: var(--dark-green); }
+.medium-green { background-color: var(--medium-green); }
+.light-green { background-color: var(--light-green); }
+
+/* کارت Hover */
+.card:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+}
+
+/* ---------------- Widgets ---------------- */
+.widgets {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+/* --- Calendar --- */
+.calendar-widget {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: var(--border-radius-big);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+  transform: scale(0.9);
+  transform-origin: top left;
+}
+
+.calendar-widget h3 {
+  font-size: 1rem;
+  color: var(--dark-green);
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.calendar {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.calendar th {
+  color: #777;
+  padding: 6px;
+  font-weight: 600;
+}
+
+.calendar td {
+  padding: 8px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.calendar .text-muted { color: #bbb; }
+
+.calendar .today {
+  background-color: #e9f5e9;
+  color: var(--dark-green);
+  font-weight: 600;
+}
+
+.calendar .highlight {
+  background-color: var(--dark-green);
+  color: #fff;
+  font-weight: bold;
+}
+
+.calendar td:hover {
+  background: var(--medium-green);
+  color: #fff;
+  transform: scale(1.08);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+}
+
+/* --- Chart Widget --- */
+.chart-widget {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: var(--border-radius-big);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 350px;
+  transition: all 0.3s ease;
+}
+
+.chart-widget:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.chart-widget canvas {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 300px;
+  max-height: 300px;
+}
+
+/* ---------------- Responsive ---------------- */
+@media (max-width: 992px) {
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 200px;
+    padding: 20px 15px;
+  }
+
+  .sidebar-nav a {
+    font-size: 0.85rem;
+  }
+
+  .main-content {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 576px) {
+  .dashboard-container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    border-radius: 0;
+  }
+
+  .main-content {
+    padding: 15px;
+  }
+
+  .card {
+    width: 100%;
+  }
+}
+
+
+
+/* --- Calendar --- */
+.calendar-widget {
+  background-color: #f2f7f1; /* سبز خیلی خیلی روشن */
+  padding: 20px;
+  border-radius: var(--border-radius-big);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+  transition: all 0.3s ease;
+}
+
+.calendar-widget:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+.calendar-widget h3 {
+  font-size: 1rem;
+  color: var(--dark-green);
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.calendar {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.calendar th {
+  color: #666;
+  padding: 6px;
+  font-weight: 600;
+}
+
+.calendar td {
+  padding: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.calendar .text-muted { color: #aaa; }
+
+.calendar .today {
+  background-color: #e2f3e2;
+  color: var(--dark-green);
+  font-weight: 600;
+}
+
+.calendar .highlight {
+  background-color: var(--medium-green);
+  color: #fff;
+  font-weight: bold;
+}
+
+.calendar td:hover {
+  background: var(--light-green);
+  color: var(--dark-green);
+  transform: scale(1.05);
+}
+
+/* --- Chart Widget --- */
+.chart-widget {
+  background-color: #f2f7f1; /* همان رنگ با تقویم */
+  padding: 25px;
+  border-radius: var(--border-radius-big);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 350px;
+  transition: all 0.3s ease;
+}
+
+.chart-widget:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+.chart-widget canvas {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 300px;
+  max-height: 300px;
+}
+
+
+/* ---------------- All Events Card ---------------- */
+.all-events-card {
+  grid-column: 1 / -1; /* تمام عرض گرید */
+  margin-top: 10px;    /* کمی فاصله از بالا */
+  padding: 25px;
+  border-radius: var(--border-radius-big);
+  background-color: #f2f7f1;
+  box-shadow: var(--card-shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.all-events-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* Table inside All Events */
+.all-events-card table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.all-events-card th,
+.all-events-card td {
+  padding: 12px 10px;
+  text-align: center;
+}
+
+.all-events-card thead th {
+  background-color: var(--medium-green);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 6px 6px 0 0;
+}
+
+.all-events-card tbody tr:hover {
+  background-color: var(--light-green);
+  color: var(--dark-green);
+  transform: scale(1.02);
+  transition: all 0.2s ease;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+  .all-events-card {
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 576px) {
+  .all-events-card {
+    padding: 15px;
+  }
+
+  .all-events-card th,
+  .all-events-card td {
+    padding: 8px 6px;
+    font-size: 0.85rem;
+  }
+}

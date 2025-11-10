@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artemis Panel - Flat Refined</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* تنظیمات کلی و فونت */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            display: flex;
+            background-color: #f8f8e8;
+            height: 100vh;
+            overflow: hidden;
+            color: #333;
+        }
+
+        /* --- Sidebar --- */
+        .sidebar {
+            width: 250px;
+            background-color: #b3dfb0; 
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 2.5rem 1.5rem 2rem;
+            box-shadow: 1px 0 5px rgba(0, 0, 0, 0.05);
+            position: relative; 
+            z-index: 10;
+            border-radius: 0 40px 40px 0;
+        }
+        /* ... (سایر استایل‌های sidebar) ... */
+        .sidebar .top {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5rem; 
+        }
+
+        .sidebar .user-icon-container {
+            width: 100%;
+            text-align: center;
+            padding-bottom: 0; 
+        }
+
+        .sidebar .user-icon {
+            width: 100px; 
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .sidebar .menu {
+            width: 100%;
+            padding-left: 1rem; 
+        }
+
+        .sidebar .menu a {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            color: #444; 
+            font-size: 1.05rem;
+            margin: 1rem 0; 
+            padding: 0.5rem 0;
+            transition: 0.2s;
+            font-weight: 500;
+        }
+
+        .sidebar .menu a i {
+            font-size: 1.4rem;
+            color: #444;
+            width: 20px; 
+            text-align: center;
+        }
+        
+        .sidebar .menu a:hover {
+            color: #005f00; 
+            transform: translateX(3px);
+        }
+
+        /* --- Log out --- */
+        .sidebar .logout {
+            padding: 0 1.5rem; 
+        }
+
+        .sidebar .logout button {
+            background-color: transparent;
+            border: none;
+            color: #444;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            width: 100%; 
+            max-width: 180px; 
+            margin: 0;
+            gap: 1rem;
+            transition: all 0.3s;
+            padding: 0.8rem 1.5rem; 
+            border-radius: 5px;
+            font-weight: 600;
+        }
+
+        .sidebar .logout button:hover {
+            color: white;
+            background-color: #005f00;
+        }
+
+        /* --- Main content --- */
+        .main {
+            flex-grow: 1;
+            padding: 2.5rem 3.5rem; 
+            position: relative;
+            overflow-y: auto; 
+        }
+
+        /* --- Top Bar (جستجو و پروفایل) --- */
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem; 
+        }
+
+        .search-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 18px;
+            color: #555;
+            font-size: 1.2rem;
+        }
+
+        .search-box input {
+            padding: 0.8rem 1rem 0.8rem 50px; 
+            border-radius: 25px; 
+            border: none;
+            outline: none;
+            background-color: #c9e6c9; 
+            width: 380px; 
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            color: #333;
+        }
+
+        .user-panel {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .notification-icon {
+            font-size: 1.6rem;
+            color: #555;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-weight: 600;
+            color: #333;
+            cursor: pointer;
+        }
+
+        .user-info img {
+            width: 45px; 
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        /* --- Welcome Card --- */
+        .welcome-card {
+            background-color: #005f00; 
+            color: white;
+            padding: 1.8rem 2.5rem; 
+            border-radius: 15px; 
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: visible; 
+        }
+
+        .welcome-card h2 {
+            font-size: 1.8rem;
+            margin-bottom: 0.3rem;
+            font-weight: 700;
+        }
+
+        .welcome-card p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .welcome-card .ticket-img {
+            width: 120px; 
+            height: auto;
+            filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.2)); 
+            position: absolute;
+            top: -20px; 
+            right: -20px; 
+            z-index: 10; 
+        }
+
+        /* --- Event Cards --- */
+        .events {
+            display: flex;
+            gap: 3rem; 
+            flex-wrap: wrap;
+            justify-content: flex-start; 
+        }
+
+        .event-card {
+            background-color: white; 
+            border-radius: 20px;
+            overflow: hidden;
+            width: 350px; 
+            height: 520px; 
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.08); 
+            transition: all 0.3s ease;
+            position: relative; 
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 0; 
+        }
+
+        .event-card:hover {
+            transform: translateY(-3px); 
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* دکمه جزئیات */
+        .details-btn {
+            background-color: #f8f8e8; 
+            border: 2px solid #888;
+            color: #555;
+            padding: 0.4rem 1.1rem;
+            border-radius: 20px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: absolute;
+            right: 15px;
+            bottom: 15px;
+            z-index: 5; 
+            font-size: 0.9rem;
+        }
+
+        .details-btn:hover {
+            background-color: #e0e0d0;
+            border-color: #333;
+            color: #333;
+        }
+
+        /* Card 1: The Garden - استفاده از تگ <img> */
+        .event-card.card-garden {
+            background-color: black; 
+            color: white;
+            padding: 0; 
+        }
+        
+        /* استایل تگ <img> پس‌زمینه کارت Garden */
+        .event-card.card-garden .card-bg-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1; /* زیر گرادیانت */
+        }
+        
+        .event-card.card-garden::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.1) 40%, rgba(0,0,0,0.8) 100%); 
+            z-index: 2; /* روی تصویر پس‌زمینه */
+        }
+        
+        /* محتوای متن باید روی گرادیانت و تصویر باشد */
+        .event-card.card-garden .event-header {
+            position: relative;
+            z-index: 3;
+            padding: 2.5rem 1.5rem 0;
+            font-size: 1.2rem;
+            line-height: 1.2;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.9);
+        }
+        .event-card.card-garden .event-header strong {
+            font-size: 3rem; 
+            font-weight: 800;
+            display: block;
+            line-height: 1;
+        }
+        .event-card.card-garden .event-header span {
+            font-size: 1.4rem;
+            display: block;
+            font-weight: 600;
+        }
+
+        .event-card.card-garden .event-info {
+            background: none; 
+            color: white; 
+            padding: 1.5rem 1.5rem 5.5rem; 
+            position: relative;
+            z-index: 3;
+            font-size: 1rem;
+            font-weight: 500;
+            margin-top: auto;
+        }
+        .event-card.card-garden .event-info strong {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            display: block;
+            font-weight: 700;
+        }
+
+        /* Card 2: AI Conference - طرح فلت و بلوک‌های رنگی */
+        .event-card.card-ai {
+            background-color: white; 
+            padding-bottom: 5.5rem; 
+        }
+        
+        .event-card.card-ai .card-content-top {
+            position: relative;
+            padding: 2.5rem 1.5rem 0;
+            color: #333;
+            font-size: 1.2rem;
+            font-weight: 700;
+            z-index: 4; /* افزایش z-index برای محتوا */
+        }
+        .event-card.card-ai .card-content-top .date-time {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: #005f00; 
+            font-weight: 800;
+        }
+
+        /* بلوک‌های صورتی انتزاعی - فلت‌تر */
+        .event-card.card-ai .card-blocks {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .event-card.card-ai .block-pink {
+            background-color: #ff99cc; 
+            position: absolute;
+            opacity: 0.7;
+            border-radius: 15px;
+            filter: none;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        /* موقعیت بلوک‌ها مطابق با طرح (تصویر 809.jpg) */
+        .event-card.card-ai .block-1 { top: 70px; right: -20px; width: 120px; height: 100px; transform: rotate(15deg); }
+        .event-card.card-ai .block-2 { top: 140px; right: 80px; width: 150px; height: 120px; transform: rotate(-10deg); }
+        .event-card.card-ai .block-3 { top: 270px; right: -30px; width: 100px; height: 80px; transform: rotate(25deg); }
+
+
+        .event-card.card-ai .lecture-list {
+            position: absolute;
+            top: 130px;
+            left: 25px;
+            z-index: 4; 
+            color: #005f00; 
+            font-weight: 700;
+            font-size: 1.3rem;
+            line-height: 1.8;
+        }
+
+        .event-card.card-ai .speakers {
+            position: absolute;
+            top: 135px; 
+            right: 25px;
+            z-index: 4;
+            text-align: right;
+            font-size: 1rem;
+            color: #555;
+            line-height: 1.8;
+        }
+        .event-card.card-ai .speakers span { 
+            font-size: 0.8rem;
+            color: #888;
+            margin-right: 5px;
+        }
+        .event-card.card-ai .speakers strong {
+            display: inline-block;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .event-card.card-ai .speaker-image {
+            width: 130px;
+            height: 130px;
+            border-radius: 15px; 
+            object-fit: cover;
+            position: absolute;
+            bottom: 90px; 
+            left: 25px;
+            z-index: 4; /* اطمینان از قرارگیری روی همه لایه‌ها */
+            box-shadow: 0 5px 10px rgba(0,0,0,0.15); 
+        }
+
+        .event-card.card-ai .event-info {
+            background-color: transparent; 
+            color: #333;
+            padding: 1rem 1.5rem;
+            position: relative;
+            z-index: 4;
+            margin-top: auto; 
+            font-weight: 500;
+        }
+        .event-card.card-ai .event-info strong {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+            display: block;
+            font-weight: 700;
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="top">
+            <div class="user-icon-container">
+                <img src="Media/user444.png" alt="Artemis User Icon" class="user-icon" /> 
+            </div>
+            <div class="menu">
+                <a href="index.html"><i class="fas fa-home"></i> Main Page</a>
+                <a href="edit_profile.html"><i class="fas fa-user-edit"></i> Edit Profile</a>
+                <a href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+            </div>
+        </div>
+        <div class="logout">
+            <button id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Log out</button>
+        </div>
+    </div>
+
+    <div class="main">
+        <div class="topbar">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search"> 
+            </div>
+            <div class="user-panel">
+                <i class="fas fa-bell notification-icon"></i>
+                <div class="user-info" id="userInfo">
+                    <span>Artemis</span>
+                    <img src="Media/Mania.png" alt="Profile Avatar"> 
+                </div>
+            </div>
+        </div>
+
+        <div class="welcome-card">
+            <div>
+                <h2>Welcome Back Artemis!!</h2>
+                <p>Your panel Artemis is here.</p>
+            </div>
+            <img src="Media/ticket(1).png" alt="Ticket Icon" class="ticket-img"> 
+        </div>
+
+        <div class="events" id="eventList">
+            <div class="event-card card-garden" data-title="Modern Art Exhibition">
+                <img src="Media/art-exhibition.jpg" alt="Garden Art Background" class="card-bg-image">
+                
+                <div class="event-header">
+                    <span>OPENING 4.8.2011 18:00</span> <strong>GARDEN</strong>
+                    <span>4.8->5.8</span>
+                    <span>/2011</span>
+                </div>
+                <div class="event-info">
+                    <strong>Modern Art Exhibition</strong>
+                    <br>
+                    Date: 10 Aban 1403
+                    <br>
+                    Location: Niavaran Cultural Center
+                </div>
+                <button class="details-btn">DETAILS</button>
+            </div>
+
+             <div class="events" id="eventList">
+            <div class="event-card card-garden" data-title="Artificial Intelligence Conference">
+                <img src="Media/ai-conference.jpg" alt="Artificial Intelligence Conference" class="card-bg-image">
+                
+                <div class="event-header">
+                    <span>OPENING 4.8.2019 19:00</span> <strong>Ai</strong>
+                    <span>4.8->5.8</span>
+                    <span>/2011</span>
+                </div>
+               <div class="event-info">
+                    <strong>Artificial Intelligence Conference</strong>
+                    <br>
+                    Date: 25 Mehr 1403
+                    <br>
+                    Location: Milad Tower
+                </div>
+                
+                <button class="details-btn">DETAILS</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // اسکریپت ساده برای فیلتر کردن رویدادها
+        const searchInput = document.getElementById('searchInput');
+        const eventList = document.getElementById('eventList');
+        const logoutBtn = document.getElementById('logoutBtn');
+        
+        searchInput.addEventListener('input', () => {
+            const query = searchInput.value.toLowerCase();
+            const cards = eventList.querySelectorAll('.event-card');
+            cards.forEach(card => {
+                const title = card.getAttribute('data-title').toLowerCase();
+                // استفاده از flex برای نمایش یا none برای پنهان کردن
+                card.style.display = title.includes(query) ? 'flex' : 'none'; 
+            });
+        });
+
+        logoutBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (confirm('Are you sure you want to log out?')) {
+                alert('You have been logged out successfully!');
+            }
+        });
+        
+        document.querySelectorAll('.details-btn').forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.preventDefault();
+                const card = e.target.closest('.event-card');
+                const title = card.getAttribute('data-title');
+                alert(`Details for: ${title} - Feature coming soon!`);
+            });
+        });
+        
+    </script>
+</body>
+</html>

@@ -1,0 +1,377 @@
+<!-- <!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مدیریت برنامه و سخنران</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body {
+  background-color: #faf6dd;
+  font-family: 'Vazirmatn', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.form-container {
+  background-color: #8ac484;
+  padding: 40px 40px 30px;
+  border-radius: 20px;
+  width: 400px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  position: relative;
+  text-align: left;
+}
+
+.form-container .logo {
+  position: absolute;
+  top: -50px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin: 10px 0 5px;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 15px;
+  background-color: #faf6dd;
+  font-size: 14px;
+  outline: none;
+}
+
+textarea {
+  height: 100px;
+  resize: none;
+}
+
+.create-btn {
+  display: block;
+  margin: 20px auto 0;
+  background-color: #26611d;
+  color: white;
+  border: none;
+  border-radius: 15px;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.create-btn:hover {
+  background-color: #1b4715;
+}
+</style>
+</head>
+<body>
+
+<div class="form-container">
+  <img src="Media/logo.png" alt="Logo" class="logo">
+  <h2>مدیریت برنامه و سخنران</h2>
+  
+  <label for="program-name">نام برنامه</label>
+  <input type="text" id="program-name" placeholder="نام برنامه را وارد کنید">
+
+  <label for="speaker-name">نام سخنران</label>
+  <input type="text" id="speaker-name" placeholder="نام سخنران را وارد کنید">
+
+  <label for="description">توضیحات</label>
+  <textarea id="description" placeholder="توضیحات برنامه"></textarea>
+
+  <button class="create-btn" onclick="submitProgram()">ایجاد برنامه</button>
+</div>
+
+<script>
+function submitProgram() {
+  const program = document.getElementById('program-name').value;
+  const speaker = document.getElementById('speaker-name').value;
+  alert(`برنامه "${program}" با سخنران "${speaker}" ایجاد شد!`);
+}
+</script>
+
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Program & Speaker Management</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body {
+  background-color: #faf6dd;
+  font-family: 'Vazirmatn', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  
+}
+
+.form-container {
+  background-color: #8ac484;
+  padding: 40px 40px 30px;
+  border-radius: 20px;
+  width: 400px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  position: relative;
+  text-align: left;
+  margin-left: 40px; 
+}
+
+.form-container .logo {
+  position: absolute;
+  top: -50px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin: 10px 0 5px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 15px;
+  background-color: #faf6dd;
+  font-size: 14px;
+  outline: none;
+}
+
+textarea {
+  height: 100px;
+  resize: none;
+}
+
+.create-btn {
+  display: block;
+  margin: 20px auto 0;
+  background-color: #26611d;
+  color: white;
+  border: none;
+  border-radius: 15px;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.create-btn:hover {
+  background-color: #1b4715;
+}
+
+:root {
+  --sidebar-bg: #a8d5a4;   /* سبز ملایم */
+  --page-bg: #f6f1d8;      /* کرم روشن */
+  --dark-green: #175d2e;
+  --medium-green: #66bb77;
+  --light-green: #bff3c3;
+  --text-dark: #222;
+  --border-radius-big: 18px;
+}
+
+
+/* ---------------- Sidebar ---------------- */
+.sidebar {
+  width: 260px;
+  background-color: var(--sidebar-bg);
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 0 var(--border-radius-big) var(--border-radius-big) 0;
+  color: #085a0e;
+  transition: all 0.4s ease;
+}
+
+.profile-section {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.profile-icon {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  margin: 0 auto 15px;
+  overflow: hidden;
+  background-color: transparent;
+}
+
+.profile-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-section h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+/* --- Sidebar Navigation --- */
+.sidebar-nav ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.sidebar-nav li {
+  margin: 12px 0;
+}
+
+.sidebar-nav a {
+  text-decoration: none;
+  color: #0a0a0a;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.sidebar-nav a:hover {
+  color: var(--dark-green);
+  background: rgba(255, 255, 255, 0.7);
+  transform: translateX(5px);
+  font-weight: 600;
+}
+
+.sidebar-nav a i {
+  margin-right: 8px;
+  color: var(--dark-green);
+}
+
+</style>
+</head>
+<body>
+  <!-- <aside class="sidebar">
+    <div class="profile-section">
+      <div class="profile-icon">
+        <img src="Media/user-setting.png" alt="Admin Profile Icon" class="img-fluid rounded-circle" />
+      </div>
+      <h2 class="h5 mt-2 mb-0">Admin</h2>
+    </div>
+
+    <nav class="sidebar-nav">
+      <ul class="list-unstyled">
+        <li><a href="admin.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+        <li><a href="program-management.html"><i class="fas fa-chalkboard-teacher me-2"></i> Program Management</a></li>
+        <li><a href="speaker-management.html"><i class="fas fa-user-tie me-2"></i> Manage Speaker</a></li>
+        <li><a href="ticket-management.html"><i class="fas fa-ticket-alt me-2"></i> Manage Ticket</a></li>
+        <li><a href="create-ticket.html"><i class="fas fa-plus-circle me-2"></i> Create a Ticket</a></li>
+        <li><a href="simple-notification.html"><i class="fas fa-bell me-2"></i> Simple Notification</a></li>
+        <li><a class="active" href="Createcode.html"><i class="fas fa-percent me-2"></i> Create Discount</a></li>
+      </ul>
+    </nav>
+
+    <div class="logout-section">
+      <a href="logout.html"><i class="fas fa-sign-out-alt me-2"></i> Log Out</a>
+    </div>
+  </aside> -->
+<div class="form-container">
+  
+  <img src="Media/logo.png" alt="Logo" class="logo">
+  <h2>Program & Speaker Management</h2>
+  
+  <label for="program-name">Program Name</label>
+  <input type="text" id="program-name" placeholder="Enter program name">
+
+  <label for="speaker-name">Speaker Name</label>
+  <input type="text" id="speaker-name" placeholder="Enter speaker name">
+
+  <label for="description">Description</label>
+  <textarea id="description" placeholder="Program description"></textarea>
+
+  <button class="create-btn" onclick="submitProgram()">Create Program</button>
+</div>
+
+<script>
+function submitProgram() {
+  const program = document.getElementById('program-name').value;
+  const speaker = document.getElementById('speaker-name').value;
+  alert(`Program "${program}" with speaker "${speaker}" has been created!`);
+}
+</script>
+
+</body>
+</html> 
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Program & Speaker Management</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+
+
+</head>
+<body>
+  <div class="main-container">
+    <aside class="sidebar">
+      <div class="profile-section">
+        <div class="profile-icon">
+          <img src="Media/user-setting.png" alt="Admin Profile Icon" />
+        </div>
+        <h2 class="h5 mt-2 mb-0">Admin</h2>
+      </div>
+
+       <nav class="sidebar-nav">
+        <ul class="list-unstyled">
+          <li><a href="admin.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+          <li><a href="program-management.html"><i class="fas fa-chalkboard-teacher me-2"></i> Program Management</a></li>
+          <li><a href="speaker-management.html"><i class="fas fa-user-tie me-2"></i> Manage Speaker</a></li>
+          <li><a href="ticket-management.html"><i class="fas fa-ticket-alt me-2"></i> Manage Ticket</a></li>
+          <li><a href="create-ticket.html"><i class="fas fa-plus-circle me-2"></i> Create a Ticket</a></li>
+          <li><a href="simple-notification.html"><i class="fas fa-bell me-2"></i> Simple Notification</a></li>
+          <li><a class="active" href="Createcode.html"><i class="fas fa-percent me-2"></i> Create Discount</a></li>
+        </ul>
+      </nav> 
+
+       <div class="logout-section">
+        <a href="logout.html"><i class="fas fa-sign-out-alt me-2"></i> Log Out</a>
+      </div>
+    </aside>
+
+    <div class="form-container">
+      <img src="Media/logo.png" alt="Logo" class="logo">
+      <h2>Program & Speaker Management</h2>
+      
+      <label for="program-name">Program Name</label>
+      <input type="text" id="program-name" placeholder="Enter program name">
+
+      <label for="speaker-name">Speaker Name</label>
+      <input type="text" id="speaker-name" placeholder="Enter speaker name">
+
+      <label for="description">Description</label>
+      <textarea id="description" placeholder="Program description"></textarea>
+
+      <button class="create-btn" onclick="submitProgram()">Create Program</button>
+    </div>
+  </div>
+
+<script>
+function submitProgram() {
+  const program = document.getElementById('program-name').value;
+  const speaker = document.getElementById('speaker-name').value;
+  alert(`Program "${program}" with speaker "${speaker}" has been created!`);
+}
+</script>
+</body>
+</html> -->

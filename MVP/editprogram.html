@@ -1,0 +1,345 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edit Event</title>
+  <style>
+    body {
+      background-color: #fdf7e4;
+      font-family: "Poppins", sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .form-container {
+      background-color: #9cd39c;
+      border-radius: 20px;
+      padding: 30px 40px;
+      width: 400px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      text-align: left;
+    }
+
+    .form-container img.icon {
+      display: block;
+      margin: 0 auto 10px;
+      width: 60px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-top: 10px;
+      color: #222;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      font-size: 14px;
+      background-color: #fdf7e4;
+    }
+
+    input[type="file"] {
+      margin-top: 5px;
+    }
+
+    button {
+      background-color: #2b6b2b;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 10px;
+      font-size: 15px;
+      margin-top: 15px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      display: block;
+      width: 100%;
+    }
+
+    button:hover {
+      background-color: #1f4f1f;
+    }
+
+    .preview-img {
+      width: 70px;
+      margin-top: 10px;
+      border-radius: 10px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <img src="Media/icons8-event-64.png" class="icon" alt="event icon" />
+    <h2 style="text-align:center;">Edit Event</h2>
+
+    <form id="editEventForm">
+      <label for="title">Title:</label>
+      <input type="text" id="title" placeholder="Edit event title" required />
+
+      <label for="location">Location:</label>
+      <input type="text" id="location" placeholder="Edit location" required />
+
+      <label for="date">Date:</label>
+      <input type="date" id="date" required />
+
+      <label for="image">Image:</label>
+      <input type="file" id="image" accept="image/*" />
+      <img id="preview" class="preview-img" alt="preview" />
+
+      <label for="description">Description:</label>
+      <textarea id="description" rows="4" placeholder="Edit event description..." required></textarea>
+
+      <button type="submit">Update Event</button>
+    </form>
+  </div>
+
+  <script>
+    // شبیه‌سازی پر شدن اطلاعات موجود (در حالت واقعی از دیتابیس خوانده می‌شود)
+    const existingEvent = {
+      title: "Work Shop",
+      location: "Tehran West",
+      date: "2026-11-10",
+      description: "A hands-on workshop for designers and developers to learn the latest trends in UI/UX design with practical exercises",
+      image: "Media/ui-ux-workshop.jpg"
+    };
+
+    // مقداردهی اولیه به فرم
+    window.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("title").value = existingEvent.title;
+      document.getElementById("location").value = existingEvent.location;
+      document.getElementById("date").value = existingEvent.date;
+      document.getElementById("description").value = existingEvent.description;
+      const preview = document.getElementById("preview");
+      preview.src = existingEvent.image;
+      preview.style.display = "block";
+    });
+
+    // پیش‌نمایش تصویر جدید
+    document.getElementById("image").addEventListener("change", function (e) {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function (event) {
+          const preview = document.getElementById("preview");
+          preview.src = event.target.result;
+          preview.style.display = "block";
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    // ذخیره تغییرات
+    document.getElementById("editEventForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const updatedEvent = {
+        title: document.getElementById("title").value,
+        location: document.getElementById("location").value,
+        date: document.getElementById("date").value,
+        description: document.getElementById("description").value,
+      };
+      alert("Event updated successfully! ✅\n" + JSON.stringify(updatedEvent, null, 2));
+    });
+  </script>
+</body>
+</html> -->
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edit Event</title>
+  <style>
+    body {
+      background-color: #fdf7e4;
+      font-family: "Poppins", sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    /* آیکن در بالای فرم */
+    .event-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      width: 400px;
+      margin-bottom: -25px;
+    }
+
+    .event-icon::before,
+    .event-icon::after {
+      content: "";
+      flex: 1;
+      height: 2px;
+      background-color: #9cd39c;
+    }
+
+    .event-icon img {
+      width: 60px;
+      margin: 0 10px;
+    }
+
+    .form-container {
+      background-color: #9cd39c;
+      border-radius: 20px;
+      padding: 30px 40px;
+      width: 400px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      text-align: left;
+    }
+
+    h2 {
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-top: 10px;
+      color: #222;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      font-size: 14px;
+      background-color: #fdf7e4;
+    }
+
+    input[type="file"] {
+      margin-top: 5px;
+    }
+
+    button {
+      background-color: #2b6b2b;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 10px;
+      font-size: 15px;
+      margin-top: 15px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      display: block;
+      width: 100%;
+    }
+
+    button:hover {
+      background-color: #1f4f1f;
+    }
+
+    .preview-img {
+      width: 70px;
+      margin-top: 10px;
+      border-radius: 10px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- آیکن بالای فرم -->
+  <div class="event-icon">
+    <img src="Media/icons8-event-64.png" alt="event icon" />
+  </div>
+
+  <!-- فرم ویرایش -->
+  <div class="form-container">
+    <h2>Edit Event</h2>
+
+    <form id="editEventForm">
+      <label for="title">Title:</label>
+      <input type="text" id="title" placeholder="Edit event title" required />
+
+      <label for="location">Location:</label>
+      <input type="text" id="location" placeholder="Edit location" required />
+
+      <label for="date">Date:</label>
+      <input type="date" id="date" required />
+
+      <label for="image">Image:</label>
+      <input type="file" id="image" accept="image/*" />
+      <img id="preview" class="preview-img" alt="preview" />
+
+      <label for="description">Description:</label>
+      <textarea id="description" rows="4" placeholder="Edit event description..." required></textarea>
+
+      <button type="submit">Update Event</button>
+    </form>
+  </div>
+
+  <script>
+    // شبیه‌سازی پر شدن اطلاعات موجود (در حالت واقعی از دیتابیس خوانده می‌شود)
+    const existingEvent = {
+      title: "Work Shop",
+      location: "Tehran West",
+      date: "2026-11-10",
+      description: "A hands-on workshop for designers and developers to learn the latest trends in UI/UX design with practical exercises",
+      image: "Media/ui-ux-workshop.jpg"
+    };
+
+    // مقداردهی اولیه به فرم
+    window.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("title").value = existingEvent.title;
+      document.getElementById("location").value = existingEvent.location;
+      document.getElementById("date").value = existingEvent.date;
+      document.getElementById("description").value = existingEvent.description;
+      const preview = document.getElementById("preview");
+      preview.src = existingEvent.image;
+      preview.style.display = "block";
+    });
+
+    // پیش‌نمایش تصویر جدید
+    document.getElementById("image").addEventListener("change", function (e) {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function (event) {
+          const preview = document.getElementById("preview");
+          preview.src = event.target.result;
+          preview.style.display = "block";
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    // ذخیره تغییرات
+    document.getElementById("editEventForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const updatedEvent = {
+        title: document.getElementById("title").value,
+        location: document.getElementById("location").value,
+        date: document.getElementById("date").value,
+        description: document.getElementById("description").value,
+      };
+      alert("Event updated successfully! ✅\n" + JSON.stringify(updatedEvent, null, 2));
+    });
+  </script>
+</body>
+</html>

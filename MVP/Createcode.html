@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Discount | Admin Panel</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="admin.css" /> <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inria+Sans:wght@300;400;700&display=swap" rel="stylesheet" />
+
+    <style>
+        /* --- استایل‌های CSS از فایل discount.css --- */
+
+        /* --- متغیرهای رنگی برای Theme ثابت --- */
+        :root {
+            --primary-color: #4CAF50; /* سبز اصلی */
+            --secondary-color: #17a2b8; /* آبی روشن برای کپی */
+            --header-bg: #388e3c; /* سبز تیره برای هدر جدول */
+            --danger-color: #dc3545; /* قرمز برای حذف و خطا */
+            --text-color: #333;
+            --border-color: #ddd;
+            --card-bg: #fff;
+            --shadow-medium: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+       
+
+        /* --- استایل کارت‌ها (Form and Table Containers) --- */
+        .card {
+            border: none;
+            border-radius: 8px;
+            background-color: var(--card-bg);
+            box-shadow: var(--shadow-medium);
+            border-left: 5px solid var(--primary-color); /* خط سبز برجسته کنار کارت */
+            transition: all 0.3s ease;
+        }
+        .card:hover {
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        /* --- استایل ورودی‌های فرم --- */
+        .form-label {
+            font-weight: 600;
+            color: var(--header-bg);
+        }
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.25rem rgba(76, 175, 80, 0.25);
+        }
+
+        /* --- استایل دکمه‌های اصلی (Save Code) --- */
+        .btn-success {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            font-weight: 600;
+            padding: 10px 30px;
+            border-radius: 25px; /* دکمه گردتر */
+            transition: all 0.3s ease;
+        }
+        .btn-success:hover {
+            background-color: #43a047;
+            border-color: #43a047;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* --- استایل جدول --- */
+        .table-success-custom thead {
+            background-color: var(--header-bg) !important;
+            color: #fff;
+            border-bottom: 3px solid var(--primary-color);
+        }
+        .table-success-custom th {
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .table-striped > tbody > tr:nth-of-type(odd) {
+            background-color: #f1fcf1; /* رنگ روشن برای سطر‌های فرد */
+        }
+
+        /* --- استایل سلول‌های کد و تاریخ --- */
+        .discount-code {
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            color: var(--secondary-color);
+            background-color: #e9f7ff; /* پس‌زمینه ملایم برای کد */
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        /* --- استایل Badge وضعیت (Active/Expired) --- */
+        .badge-active {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+        }
+        .badge-expired {
+            background-color: var(--danger-color);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+        }
+
+        /* --- استایل دکمه‌های اکشن در جدول --- */
+        .btn-sm {
+            border-radius: 5px;
+            transition: all 0.2s;
+        }
+        .btn-outline-danger {
+            color: var(--danger-color);
+            border-color: var(--danger-color);
+        }
+        .btn-outline-danger:hover {
+            background-color: var(--danger-color);
+            color: #fff;
+        }
+        .btn-outline-info {
+            color: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+        .btn-outline-info:hover {
+            background-color: var(--secondary-color);
+            color: #fff;
+        }
+
+        /* --- استایل اعلان نتیجه (Alert) --- */
+        .alert {
+            border-radius: 8px;
+            font-weight: 600;
+            padding: 15px;
+            border: 1px solid transparent;
+        }
+        .alert-success {
+            background-color: #d4edda;
+            border-color: #c3e6cb;
+            color: #155724;
+        }
+        .alert-warning {
+            background-color: #fff3cd;
+            border-color: #ffeeba;
+            color: #856404;
+        }
+        .alert-info {
+            background-color: #d1ecf1;
+            border-color: #bee5eb;
+            color: #0c5460;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="profile-section">
+                <div class="profile-icon">
+                    <img src="Media/user-setting.png" alt="Admin Profile Icon" class="img-fluid rounded-circle" />
+                </div>
+                <h2 class="h5 mt-2 mb-0">Admin</h2>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul class="list-unstyled">
+                    <li><a href="admin.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a href="program-management.html"><i class="fas fa-chalkboard-teacher me-2"></i> Program Management</a></li>
+                    <li><a href="speaker-management.html"><i class="fas fa-user-tie me-2"></i> Manage Speaker</a></li>
+                    <li><a href="ticket-management.html"><i class="fas fa-ticket-alt me-2"></i> Manage Ticket</a></li>
+                    <li><a href="create-ticket.html"><i class="fas fa-plus-circle me-2"></i> Create a Ticket</a></li>
+                    <li><a href="simple-notification.html"><i class="fas fa-bell me-2"></i> Simple Notification</a></li>
+                    <li><a class="active" href="Createcode.html"><i class="fas fa-percent me-2"></i> Create Discount</a></li>
+                </ul>
+            </nav>
+
+            <div class="logout-section">
+                <a href="logout.html"><i class="fas fa-sign-out-alt me-2"></i> Log Out</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="container mt-5">
+
+                <div class="card p-4" style="max-width: 700px; margin: 0 auto;">
+                    <h3 class="mb-4 text-center" style="color: var(--header-bg);">
+                        <i class="fas fa-gift me-2"></i> Create New Discount Coupon
+                    </h3>
+
+                    <form id="discountForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="code" class="form-label"><i class="fas fa-barcode me-1"></i> Discount Code</label>
+                                <input type="text" id="code" class="form-control" placeholder="e.g. SPRING25" required />
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="percentage" class="form-label"><i class="fas fa-percent me-1"></i> Discount Percentage (%)</label>
+                                <input type="number" id="percentage" class="form-control" placeholder="1 to 100" min="1" max="100" required />
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="date" class="form-label"><i class="fas fa-calendar-alt me-1"></i> Expiration Date</label>
+                                <input type="date" id="date" class="form-control" required />
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="maxUses" class="form-label"><i class="fas fa-user-friends me-1"></i> Maximum Uses Limit</label>
+                                <input type="number" id="maxUses" class="form-control" placeholder="e.g. 100" min="1" required />
+                            </div>
+                        </div>
+
+                        <div class="text-center mt-4">
+                            <button type="submit" class="btn btn-success px-5">
+                                <i class="fas fa-plus me-2"></i> Create Coupon
+                            </button>
+                        </div>
+                    </form>
+
+                    <div id="result" class="alert mt-4 d-none text-center fw-bold small" role="alert"></div>
+                </div>
+
+                <div class="card mt-5">
+                    <div class="card-body">
+                        <h5 class="card-title mb-4 border-bottom pb-2" style="color: var(--primary-color);">
+                            <i class="fas fa-list-alt me-2"></i> Active Coupon Codes Management
+                        </h5>
+
+                        <div class="table-responsive">
+                            <table class="table table-striped table-hover align-middle table-success-custom">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Code</th>
+                                        <th>Percent</th>
+                                        <th>Max Uses</th>
+                                        <th>Expiration Date</th>
+                                        <th>**Status**</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="discountTable">
+                                    </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const form = document.getElementById("discountForm");
+        const table = document.getElementById("discountTable");
+        const result = document.getElementById("result");
+        
+        // تابع برای تعیین وضعیت کد تخفیف
+        function getStatusBadge(dateString) {
+            const today = new Date();
+            const expirationDate = new Date(dateString);
+            
+            // تنظیم ساعت به پایان روز برای مقایسه دقیق
+            expirationDate.setHours(23, 59, 59, 999); 
+
+            if (expirationDate > today) {
+                return '<span class="badge-active"><i class="fas fa-check-circle"></i> Active</span>';
+            } else {
+                return '<span class="badge-expired"><i class="fas fa-times-circle"></i> Expired</span>';
+            }
+        }
+
+        // ایجاد کد تخفیف جدید
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const code = document.getElementById("code").value.trim().toUpperCase();
+            const percentage = document.getElementById("percentage").value.trim();
+            const date = document.getElementById("date").value;
+            const maxUses = document.getElementById("maxUses").value.trim();
+
+            if (!code || !percentage || !date || !maxUses) {
+                result.textContent = "❌ Please fill in all fields!";
+                result.className = "alert mt-4 d-block text-center fw-bold small alert-danger";
+                return;
+            }
+
+            const row = table.insertRow();
+            const index = table.rows.length;
+            const statusBadge = getStatusBadge(date);
+
+            row.innerHTML = `
+                <td>${index}</td>
+                <td class="discount-code">${code}</td>
+                <td>${percentage}%</td>
+                <td>${maxUses}</td>
+                <td>${date}</td>
+                <td>${statusBadge}</td>
+                <td>
+                    <button class="btn btn-sm btn-outline-info copy-btn me-2" title="Copy Code" data-code="${code}"><i class="fas fa-copy"></i></button>
+                    <button class="btn btn-sm btn-outline-danger delete-btn" title="Delete Code"><i class="fas fa-trash"></i></button>
+                </td>
+            `;
+
+            result.textContent = `✅ Coupon "${code}" (${percentage}%) created successfully!`;
+            result.className = "alert mt-4 d-block text-center fw-bold small alert-success";
+
+            form.reset();
+        });
+
+        // مدیریت حذف و کپی
+        table.addEventListener("click", function (e) {
+            // حذف سطر
+            if (e.target.closest(".delete-btn")) {
+                const row = e.target.closest("tr");
+                const codeName = row.cells[1].textContent;
+                if(confirm(`Are you sure you want to delete the coupon ${codeName}?`)) {
+                    row.remove();
+
+                    // به‌روزرسانی شماره ردیف‌ها
+                    [...table.rows].forEach((r, i) => {
+                        r.cells[0].textContent = i + 1;
+                    });
+
+                    result.textContent = `🗑️ Coupon "${codeName}" deleted successfully.`;
+                    result.className = "alert mt-4 d-block text-center fw-bold small alert-warning";
+                }
+            }
+            
+            // کپی کد
+            if (e.target.closest(".copy-btn")) {
+                const copyButton = e.target.closest(".copy-btn");
+                const codeToCopy = copyButton.getAttribute('data-code');
+                
+                navigator.clipboard.writeText(codeToCopy).then(() => {
+                    // تغییر ظاهر دکمه پس از کپی
+                    const originalIcon = copyButton.innerHTML;
+                    copyButton.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                    copyButton.classList.remove('btn-outline-info');
+                    copyButton.classList.add('btn-info');
+                    
+                    setTimeout(() => {
+                        copyButton.innerHTML = originalIcon;
+                        copyButton.classList.remove('btn-info');
+                        copyButton.classList.add('btn-outline-info');
+                    }, 1500);
+                    
+                    result.textContent = `📋 Code "${codeToCopy}" copied to clipboard!`;
+                    result.className = "alert mt-4 d-block text-center fw-bold small alert-info";
+                }).catch(err => {
+                    console.error('Could not copy text: ', err);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

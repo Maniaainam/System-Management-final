@@ -1,0 +1,421 @@
+/* تنظیمات فونت و جهت‌دهی برای زبان فارسی */
+body {
+    font-family: Sans-Serif , 'Vazirmatn', 'Tahoma' ;
+    /* direction: ltr;
+    text-align: left; */
+    background-color: #fff8e6; /* پس‌زمینه کرم */
+}
+body[lang="fa"] {
+  direction: rtl;
+  font-family: 'Vazirmatn', 'Tahoma', sans-serif;
+}
+
+/* وقتی سایت در حالت عربی باشد */
+body[lang="ar"] {
+  direction: rtl;
+  font-family: 'Cairo', 'Tahoma', sans-serif;
+}
+
+/* انگلیسی (پیش‌فرض) */
+body[lang="en"] {
+  direction: ltr;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* رنگ پس‌زمینه کاستوم */
+.bg-custom {
+    background-color: #fff8e6;
+}
+
+/* Header & Footer - سبز تیره */
+header, footer {
+    background-color: #194d1f; /* سبز تیره */
+    color: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* استایل‌های هدر */
+header h3 {
+    font-weight: bold;
+}
+
+header .btn-light {
+    background-color: white;
+    color: #194d1f; /* متن سبز تیره روی دکمه سفید */
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+/* Hero Section - سبز روشن */
+.bg-green {
+    background-color: #7cc287; /* سبز روشن */
+    color: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.bg-green p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+/* دکمه اصلی در Hero */
+.bg-green .btn-light {
+    background-color: white;
+    color: #1f662a; /* متن سبز تیره روی دکمه سفید */
+    border-radius: 20px;
+    font-weight: bold;
+    padding: 10px 30px;
+    transition: background-color 0.3s;
+}
+
+.bg-green .btn-light:hover {
+    background-color: #f0f0f0;
+}
+
+/* کارت‌های رویداد */
+.card {
+    border: none;
+    border-radius: 15px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.card-title {
+    color: #194d1f; /* عنوان رویداد با سبز تیره */
+    font-weight: bold;
+}
+
+.card-text {
+    color: #6c757d;
+}
+
+/* دکمه‌های ثبت‌نام در کارت‌ها - سبز تیره */
+.card .btn-success {
+    background-color: #1f662a; /* سبز تیره دکمه */
+    border-color: #1f662a;
+    border-radius: 20px;
+    font-weight: 500;
+}
+
+.card .btn-success:hover {
+    background-color: #133a18;
+    border-color: #133a18;
+}
+
+/* استایل‌های فوتر */
+footer span {
+    color: white;
+}
+
+/* دکمه‌های آیکون در فوتر */
+footer .btn-outline-light {
+    border-color: white;
+    color: white;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+    padding: 0;
+}
+
+footer .btn-outline-light:hover {
+    background-color: white;
+    color: #194d1f; /* سبز تیره روی هاور */
+}
+
+/* در فایل style.css */
+.card-img-top {
+    height: 400px; /* یا هر ارتفاعی که مناسب می‌دانید */
+    object-fit: cover; /* برای حفظ نسبت تصویر و پر کردن فضا */
+}
+
+/* مطمئن شوید که این کلاس‌های رنگی هم تعریف شده‌اند */
+.bg-custom {
+    background-color: #fefae0; /* مثال: رنگ زمینه تیره */
+}
+
+.bg-green {
+    background-color: #1abc9c !important; /* مثال: رنگ سبز فیروزه‌ای */
+}
+/* 1. تغییرات کلی برای تطبیق بهتر با ظاهر EventPlace */
+body {
+    font-family: 'Poppins', Sans-Serif; /* فونت مدرن */
+    /* background-color: #f5f5f5; اگر نمی‌خواهید کاملا سفید باشد */
+}
+:root {
+    --brand-primary: #5c6bc0; /* رنگ آبی/بنفش برای برندینگ */
+    --brand-dark: #3949ab;
+    --brand-accent: #ffb74d; /* رنگ نارنجی برای دکمه‌های برجسته */
+    --text-light: #f5f5f5;
+}
+
+/* 2. هدر (Navbar) */
+header {
+    /* هدر شفاف روی بخش هیرو قرار می‌گیرد */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.navbar-brand {
+    color: var(--text-light) !important;
+}
+
+.navbar-nav .nav-link {
+    color: var(--text-light) !important;
+    font-size: 0.9rem;
+    padding-top: 0.8rem;
+    padding-bottom: 0.8rem;
+    transition: color 0.3s;
+}
+
+/* لینک فعال یا هاور شده */
+.navbar-nav .nav-link.active,
+.navbar-nav .nav-link:hover {
+    color: var(--brand-accent) !important; /* رنگ نارنجی روی هاور */
+    border-bottom: 2px solid var(--brand-accent);
+}
+
+/* 3. دکمه‌های هدر */
+header .btn-outline-light {
+    border-color: rgba(255, 255, 255, 0.5);
+    color: var(--text-light);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+header .btn-warning {
+    background-color: var(--brand-accent); /* دکمه برجسته خرید بلیط */
+    border-color: var(--brand-accent);
+    color: var(--brand-dark);
+    font-size: 0.9rem;
+}
+
+/* 4. بخش Hero (مهمترین بخش برای ایجاد گرادیانت) */
+/* Hero Section - سبز روشن (بازگردانده شده) */
+.bg-green {
+    background-color: #7cc287 !important; /* سبز روشن یکدست */
+    color: white;
+    /* بقیه استایل‌ها را همانند قبل نگه دارید */
+    min-height: 450px;
+    padding-top: 100px !important;
+    display: flex;
+    align-items: center;
+    border-radius: 0;
+}
+
+/* استایل فوتر تمام صفحه با گرادیانت سبز */
+footer {
+    background: linear-gradient(135deg, #1f9a31 0%, #1f662a 100%); /* گرادیانت سبز روشن به سبز تیره */
+    color: white;
+    text-align: center;
+    /* padding: 40px 20px; */
+    box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* دکمه‌ها و آیکون‌ها در فوتر */
+footer .btn-outline-light {
+    border-color: white;
+    color: white;
+}
+
+footer .btn-outline-light:hover {
+    background-color: white;
+    color: #1f662a; /* متن سبز تیره روی هاور */
+}
+/* 🎨 تنظیم فریم (قاب) عکس کارت‌ها برای همه دستگاه‌ها */
+.card-img-top {
+    /* افزایش ارتفاع برای مطابقت با تصاویر عمودی بلند در نمونه */
+    height: 400px; /* این ارتفاع به خوبی با نمونه تصویر همخوانی دارد */
+    object-fit: cover; /* برای حفظ نسبت تصویر و پر کردن کامل فضای 400px */
+    border-radius: 15px 15px 0 0; /* لبه‌های نرم‌تر برای زیبایی بیشتر */
+    transition: transform 0.3s ease-in-out;
+}
+ 
+/* افکت ظریف هنگام هاور روی عکس (همانند کد قبلی) */
+.card:hover .card-img-top {
+    transform: scale(1.03);
+}
+
+/* 📱 موبایل: کاهش ارتفاع برای صرفه‌جویی در فضا در صفحات کوچک */
+@media (max-width: 768px) {
+    .card-img-top {
+        height: 300px; /* ارتفاع مناسب برای نمایشگرهای کوچک */
+    }
+}
+ 
+/* 💻 تبلت: ارتفاع متوسط */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .card-img-top {
+        height: 350px; /* ارتفاع مناسب برای تبلت‌ها */
+    }
+}
+
+  .carousel-caption h1 {
+      text-shadow: 0 2px 10px rgba(6, 71, 21, 0.162);
+    }
+
+    .carousel-caption p {
+      text-shadow: 0 1px 5px rgba(0, 113, 38, 0.5);
+    }
+
+
+    
+
+.carousel-item {
+    position: relative;
+}
+
+.carousel-item img {
+    /* تضمین می‌کند تصویر در فضای 550 پیکسلی متناسب باقی بماند */
+    object-fit: cover !important; 
+    height: 550px !important;
+}
+
+.carousel-caption {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.5); /* کمی تیره تر برای بهتر دیده شدن متن */
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+}
+
+/* === Main Content & Cards === */
+.card {
+    border: none;
+    transition: transform 0.3s, box-shadow 0.3s;
+    height: 300px;
+    width: 300px;
+}
+
+.card:hover {
+    transform: translateY(-5px); /* افکت کوچک بالا آمدن هنگام هاور */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15) !important;
+}
+
+.card-img-top {
+    height: 300px; /* ارتفاع ثابت برای تصاویر کارت‌ها */
+    width: 300px;
+    object-fit: cover;
+}
+
+.card-title {
+    color: #343a40;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.card-text {
+    font-size: 0.95rem;
+    color: #6c757d;
+}
+
+
+/* ==== Modern Glass Header ==== */
+.glass-navbar {
+  background: rgba(1, 114, 20, 0.45);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease-in-out;
+  z-index: 1000;
+}
+
+.glass-navbar.scrolled {
+  background: rgba(2, 88, 6, 0.9);
+  box-shadow: 0 4px 20px rgba(3, 122, 31, 0.558);
+}
+
+/* Brand name styling */
+.brand-name {
+  font-family: "Poppins", sans-serif;
+  letter-spacing: 1px;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.4);
+}
+
+/* Navbar links */
+.nav-link {
+  color: #fff !important;
+  position: relative;
+  margin: 0 10px;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #ffc107 !important;
+}
+
+.nav-link.active::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  right: 0;
+  margin: auto;
+  width: 37%;
+  height: 3px;
+  background-color: #ffc107;
+  border-radius: 2px;
+}
+
+/* Buttons */
+.btn-outline-light {
+  border: 2px solid #ffc107;
+  color: #fff;
+  transition: all 0.3s ease;
+}
+.btn-outline-light:hover {
+  background-color: #ffc107;
+  color: #000;
+}
+
+.buy-btn {
+  background: linear-gradient(90deg, #ffcc00, #ff9900);
+  border: none;
+  transition: transform 0.3s ease;
+}
+.buy-btn:hover {
+  transform: scale(1.05);
+}
+
+/* Toggler */
+.navbar-toggler {
+  border: none;
+  outline: none;
+}
+.navbar-toggler:focus {
+  box-shadow: none;
+}
+/* وقتی سایت در حالت فارسی باشد */
+body[lang="fa"] {
+  direction: rtl;
+  font-family: 'Shabnam', 'Vazirmatn', Tahoma, sans-serif; /* فونت زیبا و مدرن */
+  font-weight: 400;
+  line-height: 1.6; /* خوانایی بهتر */
+}
+
+/* وقتی سایت در حالت عربی باشد */
+body[lang="ar"] {
+  direction: rtl;
+  font-family: 'Cairo', Tahoma, sans-serif;
+}
+
+/* انگلیسی (پیش‌فرض) */
+body[lang="en"] {
+  direction: ltr;
+  font-family: 'Poppins', sans-serif;
+}

@@ -1,0 +1,87 @@
+<!-- <!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ارسال اطلاعیه</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body { background-color: #faf6dd; font-family: 'Vazirmatn', sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+.form-container { background-color: #8ac484; padding: 40px 40px 30px; border-radius: 20px; width: 400px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); position: relative; text-align: left; }
+.form-container .logo { position: absolute; top: -50px; left: 50%; transform: translateX(-50%); width: 120px; }
+label { display: block; font-weight: bold; margin: 10px 0 5px; }
+input, textarea { width: 100%; padding: 10px; border: none; border-radius: 15px; background-color: #faf6dd; font-size: 14px; outline: none; }
+textarea { height: 100px; resize: none; }
+.create-btn { display: block; margin: 20px auto 0; background-color: #26611d; color: white; border: none; border-radius: 15px; padding: 10px 20px; cursor: pointer; font-weight: bold; }
+.create-btn:hover { background-color: #1b4715; }
+</style>
+</head>
+<body>
+
+<div class="form-container">
+  <img src="Media/logo.png" alt="Logo" class="logo">
+  <h2>ارسال اطلاعیه ساده</h2>
+
+  <label for="notification-title">عنوان اطلاعیه</label>
+  <input type="text" id="notification-title" placeholder="عنوان را وارد کنید">
+
+  <label for="notification-msg">متن اطلاعیه</label>
+  <textarea id="notification-msg" placeholder="متن اطلاعیه را وارد کنید"></textarea>
+
+  <button class="create-btn" onclick="sendNotification()">ارسال اطلاعیه</button>
+</div>
+
+<script>
+function sendNotification() {
+  const title = document.getElementById('notification-title').value;
+  alert(`اطلاعیه "${title}" ارسال شد!`);
+}
+</script>
+
+</body>
+</html> -->
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple Notification</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body { background-color: #faf6dd; font-family: 'Vazirmatn', sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+.form-container { background-color: #8ac484; padding: 40px 40px 30px; border-radius: 20px; width: 400px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); position: relative; text-align: left; }
+.form-container .logo { position: absolute; top: -50px; left: 50%; transform: translateX(-50%); width: 120px; }
+label { display: block; font-weight: bold; margin: 10px 0 5px; }
+input, textarea { width: 100%; padding: 10px; border: none; border-radius: 15px; background-color: #faf6dd; font-size: 14px; outline: none; }
+textarea { height: 100px; resize: none; }
+.create-btn { display: block; margin: 20px auto 0; background-color: #26611d; color: white; border: none; border-radius: 15px; padding: 10px 20px; cursor: pointer; font-weight: bold; }
+.create-btn:hover { background-color: #1b4715; }
+</style>
+</head>
+<body>
+
+<div class="form-container">
+  <img src="Media/logo.png" alt="Logo" class="logo">
+  <h2>Simple Notification</h2>
+
+  <label for="notification-title">Notification Title</label>
+  <input type="text" id="notification-title" placeholder="Enter title">
+
+  <label for="notification-msg">Message</label>
+  <textarea id="notification-msg" placeholder="Enter your message"></textarea>
+
+  <button class="create-btn" onclick="sendNotification()">Send Notification</button>
+</div>
+
+<script>
+function sendNotification() {
+  const title = document.getElementById('notification-title').value;
+  alert(`Notification "${title}" has been sent!`);
+}
+</script>
+
+</body>
+</html>

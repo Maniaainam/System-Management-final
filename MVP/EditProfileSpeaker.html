@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registration Form</title>
+<link rel="stylesheet" href="EditProfileSpeaker.css">
+<style>
+    /* نوتیفیکیشن سبز */
+    .notification {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background-color: #4CAF50; /* سبز */
+        color: white;
+        padding: 15px 20px;
+        border-radius: 5px;
+        box-shadow: 0px 2px 6px rgba(0,0,0,0.3);
+        opacity: 0;
+        transition: opacity 0.5s ease, transform 0.5s ease;
+        transform: translateY(-20px);
+        z-index: 1000;
+    }
+
+    .notification.show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+</style>
+</head>
+<body>
+
+<div class="main-layout">
+
+    <aside class="bg-sidebar text-white d-flex flex-column justify-content-between py-4 px-3">
+        <div>
+            <div class="text-center mb-4">
+                <img src="Media/employee.png" alt="Profile" class="rounded-circle bg-white p-2" width="70" height="70">
+                <h5 class="fw-semibold mt-3 mb-0">Speaker</h5>
+            </div>
+
+            <nav class="nav flex-column">
+                <a href="speaker.html" class="nav-link text-white-50 fw-medium mb-3">
+                    <i class="bi bi-speedometer2 me-2"></i>Dashboard
+                </a>
+                <a href="EditProfileSpeaker.html" class="nav-link text-white fw-semibold mb-3 active">
+                    <i class="bi bi-pencil-square me-2"></i>Edit Profile
+                </a>
+                <a href="CreateEvent.html" class="nav-link text-white-50 fw-medium mb-3">
+                    <i class="bi bi-plus-square me-2"></i>Create Event
+                </a>
+            </nav>
+        </div>
+
+        <div class="border-top border-light pt-3">
+            <a href="#" class="nav-link text-white-50 fw-medium">
+                <i class="bi bi-box-arrow-right me-2"></i>Log out
+            </a>
+        </div>
+    </aside>
+
+
+    <div class="main-content">
+        <div class="form-container">
+            <div class="icon-header">
+             
+                <img src="Media/profile.png" alt="Profile Icon"> 
+            </div>
+          
+            <form id="registrationForm">
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" required minlength="8" maxlength="8" placeholder="Choose a username"> 
+                <p class="error-text" id="username-error"></p>
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required minlength="8" maxlength="8" placeholder="8 characters minimum">
+                <p class="error-text" id="password-error"></p>
+        
+                <label for="name">First Name:</label>
+                <input type="text" id="name" name="name" required placeholder="Enter your first name">
+                <p class="error-text" id="name-error"></p>
+        
+                <label for="lastName">Last Name:</label>
+                <input type="text" id="lastName" name="lastName" required placeholder="Enter your last name">
+                <p class="error-text" id="lastName-error"></p>
+        
+                <label for="phone">Phone Number:</label>
+                <input type="tel" id="phone" name="phone" required placeholder="e.g., 09121234567">
+                <p class="error-text" id="phone-error"></p>
+        
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+                <p class="error-text" id="email-error"></p>
+        
+                <button type="submit" id="registerBtn">Submit</button>
+            </form>
+        </div>
+        </div>
+    </div>
+<div id="notification" class="notification">Your information has been successfully updated!</div>
+
+
+<script>
+const userData = {
+    username: "user1234",
+    password: "password",
+    name: "Ali",
+    lastName: "Rezaei",
+    phone: "09121234567",
+    email: "ali.rezaei@example.com"
+};
+
+window.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('registrationForm');
+
+    // پر کردن فرم با داده‌های پیش‌فرض
+    document.getElementById('username').value = userData.username;
+    document.getElementById('password').value = userData.password;
+    document.getElementById('name').value = userData.name;
+    document.getElementById('lastName').value = userData.lastName;
+    document.getElementById('phone').value = userData.phone;
+    document.getElementById('email').value = userData.email;
+
+    // نمایش نوتیفیکیشن
+    function showNotification(message) {
+        const notif = document.getElementById('notification');
+        notif.textContent = message;
+        notif.classList.add('show');
+        setTimeout(() => {
+            notif.classList.remove('show');
+        }, 3000); // ۳ ثانیه نمایش
+    }
+
+    // ثبت فرم و اعتبارسنجی
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        // ریست پیام‌های قبلی
+        document.querySelectorAll('.error-text').forEach(el => el.textContent = '');
+
+        let valid = true;
+
+        // Username validation
+        const username = document.getElementById('username').value;
+        if(username.length !== 8){
+            document.getElementById('username-error').textContent = "Username must be exactly 8 characters";
+            valid = false;
+        }
+
+        // Password validation
+        const password = document.getElementById('password').value;
+        if(password.length !== 8){
+            document.getElementById('password-error').textContent = "Password must be exactly 8 characters";
+            valid = false;
+        }
+
+        // Name validation
+        const name = document.getElementById('name').value;
+        if(name.trim() === ""){
+            document.getElementById('name-error').textContent = "First Name cannot be empty";
+            valid = false;
+        }
+
+        // Last Name validation
+        const lastName = document.getElementById('lastName').value;
+        if(lastName.trim() === ""){
+            document.getElementById('lastName-error').textContent = "Last Name cannot be empty";
+            valid = false;
+        }
+
+        // Phone validation
+        const phone = document.getElementById('phone').value;
+        const phoneRegex = /^09\d{9}$/;
+        if(!phoneRegex.test(phone)){
+            document.getElementById('phone-error').textContent = "Invalid phone number";
+            valid = false;
+        }
+
+        // Email validation
+        const email = document.getElementById('email').value;
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if(!emailRegex.test(email)){
+            document.getElementById('email-error').textContent = "Invalid email address";
+            valid = false;
+        }
+
+        if(valid){
+            const updatedData = { username, password, name, lastName, phone, email };
+            console.log("Updated User Data:", updatedData);
+            showNotification("Your information has been successfully updated!");
+        }
+    });
+});
+</script>
+</body>
+</html>

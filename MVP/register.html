@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <link rel="stylesheet" href="register.css">
+</head>
+<body>
+    <div class="form-container">
+        <div class="icon-header">
+            <img src="Media/user.png"> 
+        </div>
+        <form id="registrationForm">
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" required minlength="8" maxlength="8" placeholder="Choose a username"> 
+            <p class="error-text" id="username-error"></p>
+
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required minlength="8" maxlength="8" placeholder="8 characters minimum">
+            <p class="error-text" id="password-error"></p>
+
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required placeholder="Enter your first name">
+            <p class="error-text" id="name-error"></p>
+
+            <label for="lastName">Last Name:</label>
+            <input type="text" id="lastName" name="lastName" required placeholder="Enter your last name">
+            <p class="error-text" id="lastName-error"></p>
+
+            <label for="phone">Phone Number:</label>
+            <input type="tel" id="phone" name="phone" required placeholder="e.g., 09121234567">
+            <p class="error-text" id="phone-error"></p>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+            <p class="error-text" id="email-error"></p>
+
+            <button type="submit" id="registerBtn">Register</button>
+        </form>
+    </div>
+
+    <script src="scriptregister.js"></script>
+</body>
+</html>

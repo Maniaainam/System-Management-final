@@ -1,0 +1,349 @@
+/* ===================== Reset & General ===================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f7fce7;
+    display: flex;
+    min-height: 100vh;
+    direction: ltr;
+}
+
+/* ===================== Sidebar ===================== */
+.bg-sidebar {
+    width: 250px;
+    min-height: 100vh;
+    background-color: #7bdf80; /* سبز تیره */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px 15px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    transition: all 0.3s ease;
+    border-radius: 0 40px 40px 0;
+}
+
+/* تصویر پروفایل */
+.bg-sidebar img {
+    border-radius: 50%;
+    padding: 5px;
+    background-color: #ffffff33; /* نیمه شفاف */
+}
+
+/* نام کاربر */
+.bg-sidebar h5 {
+    color: #ffffff;
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+/* لینک‌ها */
+.bg-sidebar .nav-link {
+    color: #c8e6c9;
+    font-weight: 500;
+    margin-bottom: 10px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+}
+
+.bg-sidebar .nav-link i {
+    margin-right: 8px;
+}
+
+.bg-sidebar .nav-link.active {
+    background-color: #1b5e20;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.bg-sidebar .nav-link:hover {
+    background-color: #388e3c;
+    color: #ffffff;
+}
+
+/* بخش خروج */
+.bg-sidebar .border-top {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-color: rgba(255,255,255,0.3);
+}
+
+/* ===================== Main Content ===================== */
+.main-layout {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.main-content {
+    margin-left: 250px;
+    padding: 30px;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f7fce7;
+}
+
+/* ===================== Form Container ===================== */
+.form-container {
+    background-color: #8cc665;
+    width: 350px;
+    max-width: 90%;
+    padding: 60px 30px 40px 30px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    position: relative;
+    text-align: center;
+}
+
+/* آیکون بالای فرم */
+.icon-header {
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 80px;
+}
+
+.icon-header img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 5px solid transparent;
+    background-image: linear-gradient(45deg, #00e0ff, #2040ff);
+    background-origin: border-box;
+    background-clip: content-box, border-box;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+/* Labels */
+label {
+    display: block;
+    text-align: left;
+    margin: 12px 0 5px 0;
+    font-weight: bold;
+    color: #333;
+}
+
+/* Inputs */
+input[type="text"], 
+input[type="password"], 
+input[type="tel"], 
+input[type="email"] {
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: 50px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    background-color: #f7fbe6;
+}
+
+/* Inputs Error */
+.input-error {
+    border: 2px solid #ff3333 !important;
+}
+
+/* Placeholder */
+input::placeholder {
+    color: #a0a0a0;
+    opacity: 1;
+}
+
+/* ===================== Error Text ===================== */
+.error-text {
+    color: #ff3333;
+    font-size: 0.85em;
+    margin-top: 2px;
+    margin-bottom: 12px;
+    min-height: 1.2em;
+    text-align: left;
+}
+
+/* ===================== Button ===================== */
+button {
+    width: 120px;
+    padding: 10px 15px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    background-color: #38761d;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 500;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #2e5e18;
+}
+
+/* ===================== Notification ===================== */
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: #4CAF50;
+    color: #fff;
+    padding: 15px 20px;
+    border-radius: 5px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    z-index: 1000;
+}
+
+.notification.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===================== Responsive ===================== */
+@media screen and (max-width: 768px) {
+    .bg-sidebar {
+        position: relative;
+        width: 100%;
+        min-height: auto;
+        flex-direction: row;
+        justify-content: space-around;
+        padding: 10px 5px;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 20px 10px;
+        justify-content: center;
+    }
+
+    .form-container {
+        width: 95%;
+        padding: 50px 20px 30px 20px;
+    }
+}
+
+
+/* ====== Base Styles ====== */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #fffbea; /* کرم روشن مشابه پس‌زمینه عکس */
+    color: #333;
+  }
+  
+  /* ====== Sidebar ====== */
+  .bg-sidebar {
+    background: linear-gradient(180deg, #a8d5a2 0%, #9bc89c 100%);
+    color: #1B5E20;
+    width: 250px;
+    border-top-right-radius: 25px;
+    border-bottom-right-radius: 25px;
+    box-shadow: 3px 0 10px rgba(0, 0, 0, 0.1);
+    font-weight: 500;
+  }
+  
+  aside h5,
+  aside h6,
+  aside p,
+  aside span,
+  aside .nav-link {
+    color: #6fa910 !important; /* سبز تیره برای همه متن‌ها */
+  }
+  
+  aside img {
+    border: 3px solid #ffffff;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+    border-radius: 50%;
+  }
+  
+  aside .nav-link {
+    font-size: 0.95rem;
+    border-radius: 10px;
+    padding: 8px 12px;
+    transition: all 0.3s ease;
+  }
+  
+  aside .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+    color: #1B5E20 !important; /* رنگ سبز ثابت حتی هنگام hover */
+    font-weight: 600;
+  }
+  
+  aside .border-top {
+    border-color: rgba(27, 94, 32, 0.3) !important; /* سبز ملایم برای خط جداکننده */
+  }
+  
+  /* ====== Main Section ====== */
+  main {
+    background-color: #fffbea;
+  }
+  
+  main h3 {
+    color: #2e5939;
+    letter-spacing: 0.5px;
+  }
+  
+  /* ====== Program Cards ====== */
+  .program-card {
+    width: 280px;
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background-color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+  
+  .program-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  }
+  
+  /* تصویر بالای کارت */
+  .program-card .card-img-top {
+    height: 180px;
+    background-size: cover;
+    background-position: center;
+  }
+  
+  /* قسمت پایین کارت */
+  .bg-card-footer {
+    background-color: #c7f0c7; /* سبز روشن پاستلی */
+  }
+  
+  .program-card h6 {
+    color: #2e5939;
+    font-weight: 600;
+  }
+  
+  /* ====== Responsive ====== */
+  @media (max-width: 992px) {
+    aside {
+      width: 220px;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .program-card {
+      width: 90%;
+    }
+  
+    aside {
+      width: 100%;
+      border-radius: 0;
+      flex-direction: row;
+    }
+  }
+  
